@@ -1,0 +1,255 @@
+{
+  "183": {
+    "inputs": {
+      "vae_name": "hdrVAEAnimaKrea2QWEN_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "184": {
+    "inputs": {
+      "samples": [
+        "189",
+        0
+      ],
+      "vae": [
+        "183",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "185": {
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "186": {
+    "inputs": {
+      "qwen35_model": "qwen35_4b.safetensors",
+      "clip_format": "qwen 3.5 strong",
+      "native_06b": [
+        "187",
+        0
+      ]
+    },
+    "class_type": "AnimaQ35V2ClipLoader",
+    "_meta": {
+      "title": "DeltaMix Q35 CLIP Loader V2"
+    }
+  },
+  "187": {
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.56"
+    }
+  },
+  "188": {
+    "inputs": {
+      "width": 832,
+      "height": 1272,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "189": {
+    "inputs": {
+      "seed": 47,
+      "steps": 25,
+      "cfg": 4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "sgm_uniform",
+      "denoise": 1,
+      "model": [
+        "204",
+        0
+      ],
+      "positive": [
+        "191",
+        1
+      ],
+      "negative": [
+        "190",
+        0
+      ],
+      "latent_image": [
+        "188",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "190": {
+    "inputs": {
+      "prompt": "watermark, logo, adult woman, mature body, adult proportions, middle-aged, elderly, masculine face, boy, long legs, elongated limbs, exaggerated body proportions, broad shoulders, spiky hair, sharp hair spikes, mohawk, pixie cut, buzz cut, long ponytail, twin tails, long hair, completely red hair, blonde hair, blue eyes, flat coloring, overly simplified anime style, rough sketch, low detail, inconsistent hairstyle, different hair color, different eye color, cropped feet, cropped head, dynamic pose, extreme perspective, multiple characters,\nadult body, mature woman proportions,\nlong legs, elongated torso, oversized shoulders,\nbroad shoulders, wide hips, exaggerated curves,\nlarge adult hands, oversized feet,\nextremely large head, chibi proportions,\ndistorted anatomy, inconsistent body proportions,\nunrealistic limb lengths, asymmetrical body structure",
+      "model": [
+        "202",
+        0
+      ],
+      "native_clip": [
+        "202",
+        1
+      ],
+      "qwen35_clip": [
+        "186",
+        1
+      ]
+    },
+    "class_type": "AnimaQ35V2Prompt",
+    "_meta": {
+      "title": "NEGATIVE"
+    }
+  },
+  "191": {
+    "inputs": {
+      "prompt": "Petite youthful girl, consistent childlike body proportions,\napproximately 136 cm tall.\n\nRelatively small head in proportion to the body,\napproximately 5.5 to 5.75 heads tall overall.\n\nCompact petite build, narrow shoulders,\nshort compact torso, naturally proportioned arms,\nshort childlike legs, modest hips,\nslim natural limbs, consistent body silhouette.\n\nYouthful anatomy, coherent skeletal proportions,\nnatural joints, balanced body structure.\n\nMaintain consistent head-to-body ratio,\nshoulder width, torso length, arm length and leg length.\nNo adult body proportions.",
+      "model": [
+        "202",
+        0
+      ],
+      "native_clip": [
+        "202",
+        1
+      ],
+      "qwen35_clip": [
+        "186",
+        1
+      ]
+    },
+    "class_type": "AnimaQ35V2Prompt",
+    "_meta": {
+      "title": "GLOBAL"
+    }
+  },
+  "195": {
+    "inputs": {
+      "images": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "201": {
+    "inputs": {
+      "output_path": "[LORA Aoi]",
+      "filename_prefix": "ComfyUI",
+      "filename_delimiter": "_",
+      "filename_number_padding": 4,
+      "filename_number_start": "false",
+      "extension": "webp",
+      "dpi": 300,
+      "quality": 70,
+      "optimize_image": "true",
+      "lossless_webp": "false",
+      "overwrite_mode": "false",
+      "show_history": "false",
+      "show_history_by_prefix": "true",
+      "embed_workflow": "false",
+      "show_previews": "true",
+      "images": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "Image Save",
+    "_meta": {
+      "title": "Image Save"
+    }
+  },
+  "202": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": false,
+        "lora": "NTRanima_basev1.safetensors",
+        "strength": 0.5
+      },
+      "lora_2": {
+        "on": false,
+        "lora": "xipa202609-10_AnimaB_v01.safetensors",
+        "strength": 1
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "185",
+        0
+      ],
+      "clip": [
+        "186",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)"
+    }
+  },
+  "203": {
+    "inputs": {
+      "image": "ComfyUI_0017.webp"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Reference"
+    }
+  },
+  "204": {
+    "inputs": {
+      "lora_name": "anima_ref_adapter_v2_r64.safetensors",
+      "ref_guidance": 4.5,
+      "correction": "apg",
+      "strength": 1,
+      "ref_end": 1,
+      "ref_megapixels": 1,
+      "snapref_mode": "cs",
+      "ref_caption": "",
+      "snapref_guidance": false,
+      "ref_weight": 1,
+      "model": [
+        "185",
+        0
+      ],
+      "vae": [
+        "183",
+        0
+      ],
+      "image": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "AnimaRefAdapter",
+    "_meta": {
+      "title": "Anima Ref Adapter"
+    }
+  }
+}
